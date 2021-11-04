@@ -12,7 +12,7 @@ Topic per Repo SVN non strutturato (cioè senza le struttura tipica id SVN: trun
 
 3. Creare una nuova directory REPOGIT
 
-4. Copiare gli autori delle modifiche da SVN a un file authors.txt (user e password se esistono)
+4. Copiare gli autori delle modifiche da SVN a un file authors.txt (eventuali user e password per il server SVN)
 > java -jar svn-migration-scripts.jar authors https://server-svn/svn/repo user pass > authors.txt
 
 il file authors.txt è modificabile 
@@ -49,15 +49,23 @@ sempre da cmd :
 
 9. Verificare su gitHub 
 
+Volendo si puo applicare il file authors.txt ad ogni fetch (in modo da non immetterlo sempre)
+> git config svn-remote.svn.authorsfile C:\Users\Utente\Desktop\authors.txt
+ 
 Ad ogni cambiamnento al repo SVN bisogna fare :
-> git svn fetch 
+> git svn fetch  (opzioni: --authors-file=C:\Users\Utente\Desktop\authors.txt)
 
 > git svn rebase
+
+oppure
+java -jar svn-migration-scripts.jar sync-rebase
 
 > git push origin master
 
 
-oppure usare **TortoiseGit **
+ 
+ 
+In alternativa usare la GUI di **TortoiseGit**
 
 
 
